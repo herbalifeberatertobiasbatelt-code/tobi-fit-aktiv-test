@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Selbsttest</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f3ec; --card:#ffffff; --ink:#23302a; --mute:#6b7a70; --line:#e2ddd0;
+  --green:#2e7d32; --green-d:#1b5e20; --green-l:#e6f2e7;
+  --amber:#b7791f; --amber-l:#fbf1dc; --brown:#8d6e63;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;text-align:center;font-weight:700;letter-spacing:.02em;color:var(--green-d);border-bottom:1px solid var(--line);background:#fff}
+header span{color:var(--brown)}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 28px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:14px}
+footer a{color:var(--mute);margin:0 8px}
+.kette{display:flex;gap:4px;margin:2px 0 6px}
+.kette i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.kette i.done{background:var(--green)}
+.kette i.act{background:var(--green);animation:q-puls 1.2s ease-in-out infinite}
+.fort{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:12px}
+h1,h2{line-height:1.2;margin:.2em 0 .4em}
+h1{font-size:26px} h2{font-size:23px}
+.sub{color:var(--mute);margin:0 0 14px}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.q-karte{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.35;transition:.15s;display:flex;flex-direction:column;gap:6px;min-height:84px}
+.q-karte:hover,.q-karte:focus-visible{border-color:var(--green);transform:translateY(-2px);box-shadow:0 6px 16px rgba(46,125,50,.12)}
+.q-karte small{color:var(--green);font-weight:600;opacity:0;transition:.15s}
+.q-karte:hover small{opacity:1}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--green);color:#fff;font-weight:700;padding:13px 22px;border-radius:12px;display:inline-block;text-align:center}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:transparent;color:var(--green-d);border:2px solid var(--green)}
+.skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.bruecke{border-left:4px solid var(--green);background:var(--green-l);position:relative}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d);font-weight:700;display:flex;align-items:center;gap:8px}
+.ring-puls{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,125,50,.5);animation:q-welle 1.6s infinite}
+.zw{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,15rem);align-items:center}
+@media(max-width:560px){.zw{grid-template-columns:1fr}}
+.zwk{display:grid;gap:18px;grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:stretch}
+.zbild{position:relative;border-radius:12px;overflow:hidden;min-height:200px;background:var(--green-l)}
+.zbild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+.gr{max-width:12rem}
+.zbild .badge{position:absolute;left:10px;bottom:10px;background:#fff}
+@media(max-width:560px){.zwk{grid-template-columns:1fr;gap:12px}.zbild{min-height:0;height:140px}.zbild img{object-position:var(--posm)}.gr{max-width:6rem}}
+.badge{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.badge.hebel{background:var(--amber-l);color:var(--amber);border:1px solid var(--amber)}
+.badge.stark{background:var(--green-l);color:var(--green-d);border:1px solid var(--green)}
+.zahl{font-size:48px;font-weight:800;line-height:1;margin:8px 0}
+.zahl.hebel{color:var(--amber)} .zahl.stark{color:var(--green)}
+.blur{filter:blur(9px);user-select:none}
+.pill{display:inline-block;background:var(--ink);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+svg.g{width:100%;max-width:15rem;height:auto}
+.rechnen{text-align:center;padding:26px 10px}
+.kreis{width:110px;height:110px;margin:0 auto 12px;position:relative}
+.kreis svg{transform:rotate(-90deg)}
+.kreis b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.schritt{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--mute);margin:4px 0;opacity:0;animation:q-rein .3s forwards}
+.schritt .haken{color:var(--green);font-weight:800}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:q-dreh .8s linear infinite}
+.schimmer{height:8px;border-radius:4px;margin:14px auto 0;max-width:260px;background:linear-gradient(90deg,var(--line),var(--green-l),var(--line));background-size:200% 100%;animation:q-schimmer 1.2s linear infinite}
+.erg-zahl{font-size:72px;font-weight:800;color:var(--green);line-height:1}
+.korridor{height:14px;background:var(--line);border-radius:7px;position:relative;margin:14px 0 4px;overflow:hidden}
+.korridor .ist{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:7px}
+.korridor .ziel{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#a5d6a7,#a5d6a7 6px,#c8e6c9 6px,#c8e6c9 12px)}
+details{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:600}
+blockquote{margin:8px 0;padding:8px 14px;border-left:3px solid var(--brown);background:#faf6f3;border-radius:0 8px 8px 0}
+.sec{margin-top:20px}
+.fn{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+.testbanner{background:var(--amber-l);color:var(--amber);font-size:13px;text-align:center;padding:4px;font-weight:600}
+@keyframes q-puls{50%{opacity:.45}}
+@keyframes q-welle{70%{box-shadow:0 0 0 12px rgba(46,125,50,0)}100%{box-shadow:0 0 0 0 rgba(46,125,50,0)}}
+@keyframes q-rein{to{opacity:1}}
+@keyframes q-dreh{to{transform:rotate(360deg)}}
+@keyframes q-schimmer{to{background-position:-200% 0}}
+@keyframes q-zeichnen{to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:300;stroke-dashoffset:300;animation:q-zeichnen 1.6s .2s forwards}
+@media(prefers-reduced-motion:reduce){
+  .kette i.act,.ring-puls,.spin,.schimmer{animation:none}
+  .schritt{animation:none;opacity:1}
+  .draw{animation:none;stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<header>tobi<span>.fitaktiv</span></header>
+<main id="app"></main>
+<footer><a href="impressum.html" target="_blank" rel="noopener">Impressum</a><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></footer>
+
+<script src="tracking.js"></script>
+<script src="lead.js"></script>
+<script>
+/* =====================================================================
+   DATENSCHICHT – alle Texte und die Logik. Das UI unten rendert nur.
+   Jede Frage hat ein `zweck`-Feld: welche Entscheidung sie speist.
+   Punkte p: 0 = größter Hebel … 3 = stark (nur bei Score-Fragen).
+   ===================================================================== */
+const FUNNEL = {
+  fluss: [
+    { t:'q', id:'tief', zweck:'Sache: Energie-Muster im Tagesverlauf (Score)',
+      frage:'Wie fühlst du dich an einem normalen Tag gegen 15 Uhr?',
+      opts:[
+        {l:'Ich hänge durch und kämpfe mich weiter', p:0},
+        {l:'Ohne Kaffee oder Süßes geht es kaum', p:1},
+        {l:'Meistens okay, mit kleinen Schwankungen', p:2},
+        {l:'Ich bin gleichmäßig fit', p:3}]},
+    { t:'q', id:'dauer', zweck:'Motiv/Dringlichkeit: wie lange trägt er das schon (aus seiner Antwort statt aus meiner Behauptung)',
+      frage:'Wie lange trägst du dieses Gefühl schon mit dir herum?',
+      opts:[
+        {l:'Erst seit ein paar Wochen'},
+        {l:'Seit einigen Monaten'},
+        {l:'Seit ein, zwei Jahren'},
+        {l:'Eigentlich schon immer'}]},
+    { t:'b', text:'Wer das schon lange mit sich trägt, hat meistens nicht zu wenig Willen. Er hat zu viele Ratschläge bekommen, die nicht zu seinem Alltag passten. <b>Deshalb</b> schauen wir als Nächstes nicht auf Disziplin, sondern auf das, was dein Alltag dir tatsächlich liefert.'},
+    { t:'q', id:'fruehstueck', zweck:'Sache: Ernährungs-Basis morgens (Score)',
+      frage:'Wie sieht dein Start in den Tag meistens aus?',
+      opts:[
+        {l:'Nur Kaffee – oder gar nichts', p:0},
+        {l:'Etwas Schnelles, oft Süßes', p:1},
+        {l:'Mal so, mal so', p:2},
+        {l:'Ein sättigendes Frühstück', p:3}]},
+    { t:'q', id:'wasser', zweck:'Sache: Trink-Routine (Score)',
+      frage:'Wie viel trinkst du an einem normalen Tag – Kaffee zählt nicht?',
+      opts:[
+        {l:'Weniger als ein Liter', p:0},
+        {l:'Ungefähr ein Liter', p:1},
+        {l:'Rund anderthalb Liter', p:2},
+        {l:'Zwei Liter oder mehr', p:3}]},
+    { t:'z1' },
+    { t:'q', id:'probiert', zweck:'Motiv/Validierung: was wurde schon versucht (wird ohne Wertung gespiegelt)',
+      frage:'Was hast du schon ausprobiert?',
+      opts:[
+        {l:'Diäten oder Kalorien zählen'},
+        {l:'Shakes, Pulver oder Nahrungsergänzung'},
+        {l:'Viel Sport auf einmal'},
+        {l:'Eigentlich noch nichts Festes'}],
+      nach:'Egal, was du angekreuzt hast: Es war nicht falsch, und es lag nicht an deinem Einsatz.'},
+    { t:'q', id:'bremse', zweck:'Motiv: emotionaler Kern – steuert den Archetyp und wird im Ergebnis wörtlich zurückgegeben',
+      frage:'Welcher Satz geht dir dazu am häufigsten durch den Kopf?',
+      opts:[
+        {l:'„Ich fange ständig wieder von vorn an."', a:'neustarter'},
+        {l:'„Ich schaffe das neben dem Alltag nicht."', a:'zeitknapp'},
+        {l:'„Ich weiß gar nicht, wo ich anfangen soll."', a:'orientierungslos'},
+        {l:'„Alleine bleibe ich nicht dran."', a:'alleine'}]},
+    { t:'q', id:'schlaf', zweck:'Sache: Erholung (Score)',
+      frage:'Wie erholt wachst du meistens auf?',
+      opts:[
+        {l:'Selten wirklich erholt', p:0},
+        {l:'Oft müde, trotz genug Schlaf', p:1},
+        {l:'Meistens ganz gut', p:2},
+        {l:'Fast immer ausgeruht', p:3}]},
+    { t:'q', id:'konkret', zweck:'Motiv: macht das abstrakte Defizit greifbar – welches Ziel zählt für ihn',
+      frage:'In drei Monaten ist es besser geworden. Woran merkst du das als Erstes?',
+      opts:[
+        {l:'Ich habe nachmittags noch Energie für mich'},
+        {l:'Ich fühle mich in meinem Körper wohler'},
+        {l:'Ich muss nicht mehr über Essen grübeln'},
+        {l:'Ich habe wieder Lust auf Bewegung'}]},
+    { t:'z2' },
+    { t:'q', id:'beratbar', zweck:'Fit/Filter: Beratbarkeit – wer jeden Hinweis abwehrt UND beim 30-Tage-Schritt nur „vielleicht“ sagt, wird zur Alternative geleitet',
+      frage:'Jemand gibt dir einen Tipp, der nicht ganz zu deinem Alltag passt. Was machst du?',
+      opts:[
+        {l:'Ich probiere es und passe es an', b:1},
+        {l:'Ich frage nach, wie es besser passt', b:1},
+        {l:'Ich lasse es erst mal liegen', b:0},
+        {l:'Ich hatte schon alles probiert, das bringt nichts', b:-1}]},
+    { t:'q', id:'zeit', zweck:'Intent: realistisches Zeitfenster – bestimmt die Größe des Vorschlags',
+      frage:'Wie viel Zeit hast du an einem normalen Tag wirklich für dich?',
+      opts:[
+        {l:'Fast keine'},{l:'Etwa 10 Minuten'},{l:'Etwa 30 Minuten'},{l:'Eine Stunde oder mehr'}]},
+    { t:'q', id:'commit', zweck:'Intent: Micro-Commitment – „Nein“ führt zum ehrlichen Alternativ-Ausgang',
+      frage:'Würdest du in den nächsten 30 Tagen eine Sache an deinem Alltag ändern?',
+      opts:[
+        {l:'Ja, ich bin bereit', c:1},
+        {l:'Ja, wenn es klein genug ist', c:1},
+        {l:'Vielleicht – ich bin unsicher', c:0},
+        {l:'Gerade nicht', c:-1}]},
+    { t:'q', id:'fehlt', zweck:'Selbst-Lösung: seine Antwort wird im Ergebnis als Brücke zum Angebot zurückgegeben',
+      frage:'Was würde dir am meisten helfen?',
+      opts:[
+        {l:'Ein klarer, einfacher Plan', f:'einen klaren, einfachen Plan'},
+        {l:'Zu verstehen, was in meinem Körper passiert', f:'zu verstehen, was in deinem Alltag und Körper zusammenspielt'},
+        {l:'Jemand, der dranbleibt und nachfragt', f:'jemanden, der mit dir dranbleibt'},
+        {l:'Kleine Schritte, die in den Alltag passen', f:'kleine Schritte, die in deinen Alltag passen'}]},
+    { t:'ergebnis' }
+  ],
+
+  zw1: {
+    label:'Zwischenstand 1 von 2 – deine Basis',
+    bild:'img/zwischenstand-1.jpg', bildpos:'50% 60%', bildposM:'50% 55%', bildM:'img/zwischenstand-1-handy.jpg',   // Handy: Querformat-Foto (Schüssel, Heidelbeeren, Glas Wasser) für das flache Band
+       // Ausschnitt: Glas Wasser + Heidelbeeren im Bild halten
+    bildalt:'Eine Hand hält Heidelbeeren über ein Glas Wasser',
+    // Wert = Punkte aus Frühstück + Wasser (0–6)
+    stufen:[
+      {max:2, badge:'Dein größter Hebel', typ:'hebel',
+       satz:'Klingt nach wenig – ist aber die beste Nachricht bis hierher: Genau an diesen beiden Stellen ist am meisten drin, und beide lassen sich an einem Nachmittag verändern, nicht in einem Jahr.'},
+      {max:4, badge:'Solide Basis', typ:'stark',
+       satz:'Du hast schon einiges richtig laufen. Und genau deshalb sind die nächsten Schritte bei dir besonders günstig: Kleine Anpassungen wirken, wenn die Grundlage steht.'},
+      {max:6, badge:'Starke Basis', typ:'stark',
+       satz:'Hier machst du schon viel richtig. Das heißt nicht, dass du fertig bist – es heißt, dass die nächste Ebene bei dir schnell erreichbar ist.'}]
+  },
+  zw2: {
+    label:'Zwischenstand 2 von 2 – dein Ergebnis steht',
+    bild:'img/zwischenstand-2.jpg', bildpos:'30% 22%', bildposM:'30% 20%',   // Ausschnitt: Gesicht (links oben im Foto) im Bild halten
+    bildalt:'Eine Frau geht lachend durch eine sonnige Allee',
+    satz:'Dein Alltags-Wert ist berechnet. Das Muster dahinter ist erkennbar, und es gibt einen realistisch erreichbaren Bereich darüber.',
+    pill:'Noch 4 Fragen'
+  },
+
+  archetypen:{
+    neustarter:{name:'Der Wiederanfänger', text:'Du fängst nicht zu wenig an – du fängst zu oft bei null an. Jeder Neustart verbraucht Energie, die dir fürs Dranbleiben fehlt.', hebel:'Ein Plan, der Rückschläge einkalkuliert, statt bei jedem Ausrutscher neu zu starten.'},
+    zeitknapp:{name:'Der Alltags-Jongleur', text:'Du gibst im Alltag schon viel. Dir fehlt nicht der Wille, sondern ein Plan, der in die Lücken passt, die wirklich da sind.', hebel:'Schritte, die 10 Minuten kosten – nicht zwei Stunden.'},
+    orientierungslos:{name:'Der Überinformierte', text:'Du hast vermutlich schon viel gehört und gelesen. Nicht Wissen fehlt, sondern eine klare Reihenfolge: womit anfangen, was erst später.', hebel:'Eine einzige Sache für die nächsten sieben Tage.'},
+    alleine:{name:'Der Mitdenker', text:'Allein verlierst du den Faden, mit einem Gegenüber hältst du ihn. Das ist kein Mangel, das ist ein Muster, mit dem man arbeiten kann.', hebel:'Jemand, der nachfragt und mitdenkt, wenn der Alltag dazwischenkommt.'}
+  },
+  befunde:{
+    tief:{titel:'Das Nachmittagstief', text:'Ein Tief am Nachmittag kann mit Frühstück, Trinken und Erholung davor zusammenhängen – selten ist ein einzelner Fehler der Grund.'},
+    fruehstueck:{titel:'Der Start in den Tag', text:'Der Morgen legt die Richtung fest. Ein sättigender Start ist einer der einfachsten Hebel, weil er jeden Tag wiederkehrt.'},
+    wasser:{titel:'Die Trink-Routine', text:'Trinken ist das Alltagsthema, das am häufigsten untergeht – und am leichtesten mit einer festen Gewohnheit zu verbinden ist.'},
+    schlaf:{titel:'Die Erholung', text:'Wer morgens nicht erholt aufwacht, startet mit weniger Reserven. Bei Dauerproblemen gehört das zu einer ärztlichen Abklärung – hier geht es um deine Alltagsgewohnheiten.'}
+  }
+};
+
+/* =====================================================================
+   LOGIK
+   ===================================================================== */
+const S = { i:0, a:{}, skipped:false };           // a: id -> gewählte Option
+const fluss = FUNNEL.fluss;
+const fragen = fluss.filter(x=>x.t==='q');
+const $app = document.getElementById('app');
+
+function pkt(id){ const o=S.a[id]; return o && typeof o.p==='number' ? o.p : 0; }
+function zw1Wert(){ return pkt('fruehstueck')+pkt('wasser'); }
+function score(){
+  const sum = pkt('tief')+pkt('fruehstueck')+pkt('wasser')+pkt('schlaf');   // 0–12
+  return Math.round(25 + sum/12*67);                                         // nie 100 %
+}
+function korridor(){ const s=score(); return {lo:Math.min(s+15,88), hi:Math.min(s+30,92)}; }
+function archetyp(){ const o=S.a.bremse; return FUNNEL.archetypen[o ? o.a : 'neustarter']; }
+function fitAus(){
+  // Aussortieren ist ein Geschenk: bei klarer Ablehnung („Gerade nicht“)
+  // ODER bei Abwehr jedes Hinweises („schon alles probiert“) in Kombination mit Unsicherheit („vielleicht“).
+  // Wer abwehrt, aber „Ja, ich bin bereit“ sagt, bleibt im Funnel.
+  const commit=S.a.commit, ber=S.a.beratbar;
+  return !!commit && (commit.c<0 || (ber && ber.b<0 && commit.c<1));
+}
+function keinProblem(){ return score()>=82; }
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+function kette(){
+  const idx = fragen.findIndex(f=>fluss.indexOf(f)>=S.i);
+  const aktuell = idx<0 ? fragen.length : idx;
+  const segs = fragen.map((f,k)=>`<i class="${k<aktuell?'done':k===aktuell?'act':''}"></i>`).join('');
+  const pro = Math.round(aktuell/fragen.length*100);
+  return `<div class="kette" aria-hidden="true">${segs}</div>
+          <div class="fort"><span>Schritt ${Math.min(aktuell+1,fragen.length)} von ${fragen.length}</span><span>${pro} %</span></div>`;
+}
+
+const BUCHUNG = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qi9-wZ3DgygYQcC18YX2OQOAaYryiMxLYYt_9ixzI0mCTJCgTNIGGmdScCOxYExoe4OCu0JQQ?hl=de";
+
+function renderWeiche(){
+  window.scrollTo(0,0);
+  $app.innerHTML = `<h1>Worum geht es dir?</h1>
+    <p class="sub">Such dir den Weg aus, der zu dir passt.</p>
+    <div class="opts">
+      <button class="q-karte" id="w-energie">Mehr Energie im Alltag<small>Selbsttest starten →</small></button>
+      <button class="q-karte" id="w-business">Ich möchte mir ein eigenes Standbein aufbauen<small>Zum Infogespräch →</small></button>
+    </div>`;
+  document.getElementById('w-energie').onclick=()=>{ if(window.faTrack) faTrack('test_gestartet'); render(); };
+  document.getElementById('w-business').onclick=()=>{ if(window.faTrack) faTrack('weg_business'); renderBusiness(); };
+}
+
+function renderBusiness(){
+  window.scrollTo(0,0);
+  $app.innerHTML = `<div class="card"><div class="kicker">Eigenes Standbein</div>
+    <h2>Ein Gespräch, um herauszufinden, ob das zu dir passt</h2>
+    <p>Ich bin als unabhängiges Herbalife Nutrition Mitglied tätig und unterstütze Menschen, die sich neben ihrem Alltag etwas Eigenes aufbauen möchten. Im kostenlosen Infogespräch sprechen wir darüber, was dich reizt, wie viel Zeit du hast und ob das zu deiner Situation passt. Es gibt keine Verdienstversprechen, und du entscheidest in Ruhe.</p>
+    <p><b>Wichtig bei der Buchung:</b> Schreib bei der Frage „Wofür möchtest du sprechen?“ einfach „Business“ hinein.</p>
+    <a class="btn" href="${BUCHUNG}" target="_blank" rel="noopener" data-track="buchung_business">Kostenloses Kennenlerngespräch buchen</a>
+    <button class="skip" id="zurueck">Zurück zur Auswahl</button>
+    <p class="fn">Ehrlich dazu: Ich verdiene, wenn aus einem Gespräch eine Zusammenarbeit wird. Ein Einkommen ist nicht garantiert, Ergebnisse sind individuell.</p></div>`;
+  document.getElementById('zurueck').onclick=renderWeiche;
+}
+
+function render(){
+  const st = fluss[S.i];
+  window.scrollTo(0,0);
+  if(st.t==='q') return renderFrage(st);
+  if(st.t==='b') return renderBruecke(st);
+  if(st.t==='z1') return rechnen(['Antworten werden gelesen','Frühstück und Trinken werden verknüpft','Basis wird eingeordnet'], 1800, renderZ1);
+  if(st.t==='z2') return rechnen(['Alltags-Wert wird berechnet','Erreichbarer Bereich wird abgeleitet'], 1800, renderZ2);
+  if(st.t==='ergebnis'){
+    if(fitAus()) return renderAlternative();
+    return rechnen(['Alle Antworten werden zusammengeführt','Dein Muster wird erkannt','Dein Korridor wird berechnet','Ergebnis wird vorbereitet'], 3500, renderErgebnis);
+  }
+}
+
+function renderFrage(st){
+  const abk = S.i===0 ? `<button class="skip" id="skip">Ich habe keine Zeit – sag mir einfach das Ergebnis.</button>` : '';
+  $app.innerHTML = `${kette()}
+    <h1>${st.frage}</h1>
+    <div class="opts">${st.opts.map((o,k)=>`<button class="q-karte" data-k="${k}">${o.l}<small>Das bin ich →</small></button>`).join('')}</div>
+    ${abk}`;
+  $app.querySelectorAll('.q-karte').forEach(b=>b.onclick=()=>{
+    S.a[st.id]=st.opts[+b.dataset.k];
+    if(st.nach){ nachSatz(st); } else { S.i++; render(); }
+  });
+  const sk=document.getElementById('skip'); if(sk) sk.onclick=renderAbkuerzung;
+}
+function nachSatz(st){
+  $app.innerHTML = `${kette()}<div class="card bruecke"><div class="kicker"><span class="ring-puls"></span>Kurz eingeschoben</div>
+    <p style="font-size:19px;margin:10px 0 16px">${st.nach}</p>
+    <button class="btn" id="w">Weiter →</button></div>`;
+  document.getElementById('w').onclick=()=>{S.i++;render();};
+}
+function renderBruecke(st){
+  $app.innerHTML = `${kette()}<div class="card bruecke"><div class="kicker"><span class="ring-puls"></span>Kurz eingeschoben</div>
+    <p style="font-size:19px;margin:10px 0 16px">${st.text}</p>
+    <button class="btn" id="w">Weiter →</button></div>`;
+  document.getElementById('w').onclick=()=>{S.i++;render();};
+}
+
+function rechnen(schritte, ms, danach){
+  $app.innerHTML = `<div class="card rechnen">
+    <div class="kreis"><svg viewBox="0 0 36 36" width="110" height="110"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#e2ddd0" stroke-width="3"/><circle id="arc" cx="18" cy="18" r="15.5" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="97.4" stroke-dashoffset="97.4" stroke-linecap="round"/></svg><b id="pc">0 %</b></div>
+    <div id="st"></div><div class="schimmer"></div></div>`;
+  const arc=document.getElementById('arc'), pc=document.getElementById('pc'), box=document.getElementById('st');
+  const t0=performance.now();
+  const tick=()=>{ const p=Math.min(1,(performance.now()-t0)/ms);
+    arc.setAttribute('stroke-dashoffset', 97.4*(1-p)); pc.textContent=Math.round(p*100)+' %'; if(p<1) requestAnimationFrame(tick); };
+  tick();
+  schritte.forEach((s,k)=>{
+    const el=document.createElement('div'); el.className='schritt'; el.style.animationDelay=(k*ms/schritte.length)+'ms';
+    el.innerHTML=`<span class="spin"></span>${s}`; box.appendChild(el);
+    setTimeout(()=>{ el.innerHTML=`<span class="haken">✓</span>${s}`; }, (k+1)*ms/schritte.length-150);
+  });
+  setTimeout(danach, ms+250);
+}
+
+function schale(anteil){ // Grafik: Füllstand = echter Wert (0 = leere, gestrichelte Schale)
+  const h=Math.round(46*anteil);
+  return `<svg class="g" viewBox="0 0 240 110" aria-hidden="true">
+    <path d="M20 40 H220" stroke="#cfe6d0" stroke-width="2" stroke-dasharray="4 6"/>
+    <path d="M70 62 Q70 100 120 100 Q170 100 170 62 Z" fill="none" stroke="#2e7d32" stroke-width="3" ${anteil===0?'stroke-dasharray="5 5"':''}/>
+    <rect x="73" y="${98-h}" width="94" height="${h}" fill="#66bb6a" opacity=".75" clip-path="inset(0 0 0 0)"/>
+    <circle cx="40" cy="40" r="4" fill="#2e7d32"/><circle cx="90" cy="40" r="4" fill="#2e7d32"/><circle cx="140" cy="40" r="4" fill="#2e7d32"/><circle cx="190" cy="40" r="4" fill="#2e7d32"/></svg>`;
+}
+function renderZ1(){
+  const w=zw1Wert(); const stufe=FUNNEL.zw1.stufen.find(s=>w<=s.max);
+  $app.innerHTML = `${kette()}<div class="card zwk">
+    <div class="zbild"><picture><source media="(max-width:560px)" srcset="${FUNNEL.zw1.bildM}"><img src="${FUNNEL.zw1.bild}" alt="${FUNNEL.zw1.bildalt}" style="--pos:${FUNNEL.zw1.bildpos};--posm:${FUNNEL.zw1.bildposM}"></picture><span class="badge ${stufe.typ}">${stufe.badge}</span></div>
+    <div><div class="kicker">${FUNNEL.zw1.label}</div>
+      <div class="zahl ${stufe.typ}">${w} von 6</div>
+      <div style="color:var(--mute);font-size:14px">Basis-Bausteine aus Frühstück und Trinken</div>
+      <p>${stufe.satz}</p>
+      <div class="gr">${schale(w/6)}</div>
+      <button class="btn" id="w" style="margin-top:8px">Weiter →</button></div></div>`;
+  document.getElementById('w').onclick=()=>{S.i++;render();};
+}
+function renderZ2(){
+  const k=korridor();
+  $app.innerHTML = `${kette()}<div class="card zwk">
+    <div class="zbild"><img src="${FUNNEL.zw2.bild}" alt="${FUNNEL.zw2.bildalt}" style="--pos:${FUNNEL.zw2.bildpos};--posm:${FUNNEL.zw2.bildposM}"></div>
+    <div><div class="kicker">${FUNNEL.zw2.label}</div>
+      <div class="zahl stark"><span class="blur">${score()} %</span><span class="pill">${FUNNEL.zw2.pill}</span></div>
+      <p>${FUNNEL.zw2.satz}</p>
+      <div class="gr"><svg class="g" viewBox="0 0 240 110" aria-hidden="true">
+        <defs><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs>
+        <path class="draw" d="M10 95 C70 92 110 80 150 55" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150 55 C175 40 200 25 230 12" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" filter="url(#bl)" opacity=".8"/></svg></div>
+      <button class="btn" id="w" style="margin-top:8px">Weiter →</button></div></div>`;
+  document.getElementById('w').onclick=()=>{S.i++;render();};
+}
+
+function renderAbkuerzung(){
+  $app.innerHTML = `<div class="card"><div class="kicker">Dein Ergebnis in einem Satz</div>
+    <h2>Du bist vermutlich jemand, der viel gibt und sich dabei selbst oft hinten anstellt.</h2>
+    <p>Du suchst nicht noch einen Ratschlag, sondern etwas, das wirklich funktioniert – und willst nicht schon wieder Zeit verlieren.</p>
+    <p style="margin-top:18px"><b>Und jetzt die Auflösung:</b> Ich weiß über dich genau eine Sache – dass du auf „keine Zeit“ geklickt hast. Aus dieser einen Information habe ich ein Bild gebaut, in dem du dich wiedererkennst.</p>
+    <p>So entsteht auch im Erstgespräch eine Einschätzung: ein Satz, und im Kopf steht schon ein Bild. Es fühlt sich richtig an. Ob es stimmt, zeigt erst dein echter Alltag – und genau den messen die nächsten Fragen.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="zur">Zurück zu den Fragen</button>
+      <a class="btn ghost" href="https://claude.ai/artifact/Y6Z4wzqK5w5aQsQ3qWSHzx" id="alt">Lieber kostenlos stöbern</a></div></div>`;
+  document.getElementById('zur').onclick=()=>{S.i=0;render();};
+}
+
+function renderAlternative(){
+  $app.innerHTML = `<div class="card"><div class="kicker">Ehrlich gesagt</div>
+    <h2>Gerade ist wohl nicht der richtige Zeitpunkt – und das ist in Ordnung.</h2>
+    <p>Du hast gesagt, dass du im Moment nichts ändern möchtest. Das respektiere ich. Ein Coaching bringt dir nur etwas, wenn du bereit dafür bist.</p>
+    <p>Wenn du magst, gibt es etwas Kostenloses für dich: kurze Selbsttests zu Bewegung, Ernährung und Wasser-Routine, ohne Verpflichtung.</p>
+    <a class="btn" href="https://claude.ai/artifact/Y6Z4wzqK5w5aQsQ3qWSHzx">Kostenlose Selbsttests ansehen</a>
+    </div>`;
+}
+
+function renderErgebnis(){
+  const k=korridor(), s=score(), a=archetyp();
+  const bremse=S.a.bremse.l, fehlt=S.a.fehlt.f;
+  // Befunde: die zwei schwächsten Score-Bereiche
+  const bereiche=['tief','fruehstueck','wasser','schlaf'].map(id=>({id,p:pkt(id)})).sort((x,y)=>x.p-y.p).slice(0,2).filter(b=>b.p<3);
+  const befunde=bereiche.map(b=>`<div class="card" style="margin-top:10px"><b>${FUNNEL.befunde[b.id].titel}</b><p style="margin:.3em 0 0">${FUNNEL.befunde[b.id].text}</p></div>`).join('');
+
+  if(keinProblem()){
+    $app.innerHTML = `<div class="card"><div class="kicker">Dein Ergebnis</div>
+      <div class="erg-zahl">${s} %</div>
+      <h2>Du holst schon sehr viel aus deinem Alltag heraus.</h2>
+      <p>Hier erfinde ich dir keine Lücke. Deine Basis ist stark. Wenn du trotzdem etwas feinjustieren möchtest, sprechen wir gern darüber – nötig ist es nicht.</p>
+      <a class="btn" href="${BUCHUNG}" target="_blank" rel="noopener" data-track="buchung_klick">Kostenloses Kennenlerngespräch buchen</a>
+      <div id="lead-mount"></div>
+      <p class="fn">Modellrechnung aus vier Alltagsangaben, keine medizinische Aussage.</p></div>`;
+    if(window.faTrack) faTrack('test_abgeschlossen');
+    if(window.faLead) faLead.mount(document.getElementById('lead-mount'), ()=>({score:s, muster:''}), {seite:'selbsttest-check'});
+    return;
+  }
+  $app.innerHTML = `
+    <div class="card"><div class="kicker">Dein Ergebnis</div>
+      <div class="erg-zahl">${s} %</div>
+      <div style="color:var(--mute)">deines Alltags-Potenzials kommen aktuell bei dir an</div>
+      <div class="korridor"><div class="ist" style="width:${s}%"></div><div class="ziel" style="left:${k.lo}%;width:${k.hi-k.lo}%"></div></div>
+      <div style="font-size:14px;color:var(--mute)">Realistisch erreichbar: <b style="color:var(--green-d)">${k.lo}–${k.hi} %</b></div>
+      <p style="margin-top:12px;font-size:19px">Der Abstand dazwischen ist kein Charakterproblem. Es ist der Teil deines Alltags, der noch keine feste Gewohnheit hat.</p>
+      <details><summary>So habe ich gerechnet (Offenlegung)</summary>
+        <p>Grundlage sind vier deiner Antworten: Nachmittagsenergie, Frühstück, Trinken, Erholung. Jede wird mit 0 bis 3 Punkten bewertet, zusammen 0 bis 12. Der Wert ergibt sich als 25 % + Punkte/12 × 67 %. Er erreicht nie 100 %.</p>
+        <p>Der erreichbare Bereich ist eine Annahme von mir: +15 bis +30 Prozentpunkte, gedeckelt: Untergrenze höchstens 88 %, Obergrenze höchstens 92 %. Bei schon hohen Werten fällt der Zuwachs deshalb kleiner aus. <b>Das ist eine Modellrechnung, keine Prognose und keine medizinische Diagnose.</b></p></details></div>
+
+    <div class="sec card"><div class="kicker">Dein Muster</div><h2>${a.name}</h2><p>${a.text}</p>
+      <blockquote>Du hast gesagt: ${bremse}</blockquote>
+      <p><b>Deshalb</b> liegt dein größter Hebel hier: ${a.hebel}</p></div>
+
+    ${bereiche.length?`<div class="sec"><div class="kicker">Deine Befunde</div>${befunde}</div>`:''}
+
+    <div class="sec card" style="background:var(--green-l);border-color:var(--green)">
+      <div class="kicker">Die logische Konsequenz</div>
+      <h2>Du hast selbst gesagt, dir würde helfen: ${fehlt}.</h2>
+      <p>Genau das schlage ich dir vor: ein kostenloses Kennenlerngespräch. Wir schauen gemeinsam auf deinen Alltag und legen <b>eine</b> Sache fest, mit der du diese Woche beginnst.</p>
+      <p>Wenn du zweifelst, ob das zu dir passt: Dann buche es nicht. Du hast nichts verpasst.</p>
+      <a class="btn" href="${BUCHUNG}" target="_blank" rel="noopener" id="cta" data-track="buchung_klick">Kostenloses Kennenlerngespräch buchen</a></div>
+
+    <div id="lead-mount"></div>
+
+    <p class="fn"><b>Ehrlich dazu:</b> Ich arbeite als unabhängiger Herbalife-Berater. Das heißt, ich verdiene, wenn aus einem Gespräch eine Zusammenarbeit wird. Deshalb habe ich dir oben offengelegt, wie gerechnet wurde. Dieser Test ersetzt keine ärztliche Beratung; bei anhaltenden Beschwerden sprich bitte mit deiner Ärztin oder deinem Arzt.</p>`;
+  if(window.faTrack) faTrack('test_abgeschlossen');
+  if(window.faLead) faLead.mount(document.getElementById('lead-mount'), ()=>({score:s, muster:a.name}), {seite:'selbsttest-check'});
+}
+
+renderWeiche();
+
+/* Test-Hilfe für die Browser-Konsole: window.__auto(0) klickt immer die erste Option, __auto(3) die letzte */
+window.__auto=(n)=>{ const t=setInterval(()=>{
+  const k=[...document.querySelectorAll('button.q-karte')];
+  if(k.length){k[Math.min(n,k.length-1)].click();return;}
+  const w=document.getElementById('w'); if(w){w.click();return;}
+  if(document.body.innerText.includes('Die logische Konsequenz')||document.body.innerText.includes('Ehrlich gesagt')) clearInterval(t);
+},500); };
+</script>
+<div style="position:fixed;left:10px;bottom:10px;z-index:9998;background:#fff3cd;color:#664d03;border:1px solid #ffda6a;border-radius:8px;padding:5px 10px;font:600 12px/1.3 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15)">TESTVERSION, nicht öffentlich</div>
+</body>
+</html>

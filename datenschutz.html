@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutz | Tobias fit aktiv</title>
+  <link rel="preload" href="assets/fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/poppins-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  </style>
+  <style>
+    *{margin:0;box-sizing:border-box}
+    :root{ --color-ink:#fbfaf8; --color-ink-2:#f4f1ec; --color-panel:#ffffff; --color-panel-2:#f7f4ef; --color-line:rgb(0 0 0 / 0.08); --color-line-2:rgb(0 0 0 / 0.14); --color-fg:#1c1a17; --color-fg-2:#55514a; --color-fg-3:#6b6459; --color-brand:#2D6A4F; --color-brand-bright:#74C69D; --color-accent:#7F5539; --color-accent-bright:#A9754D; --radius:1rem; --color-on-brand:#FFFFFF; --font-display:'Poppins', sans-serif; --font-sans:'Poppins', ui-sans-serif, system-ui, sans-serif;  }
+    html{scroll-behavior:smooth}
+    body{background:var(--color-ink);color:var(--color-fg);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+    img{max-width:100%}
+    [class*="btn-filled"],[class*="btn--primary"],[class$="__cta"]{ color:var(--color-on-brand) !important; }
+  </style>
+</head>
+<body>
+
+<!-- nav/nav-02 -->
+<header class="biz-nav" data-biz-nav aria-label="Site header">
+  <style>
+    .biz-nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.78);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--color-line);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      animation:biz-nav-drop .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .biz-nav *{ box-sizing:border-box; }
+    .biz-nav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:16px 40px;
+      display:flex;
+      align-items:center;
+      gap:24px;
+    }
+    .biz-nav__brand{
+      display:inline-flex;
+      align-items:center;
+      flex:0 0 auto;
+      margin-right:auto;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-style:italic;
+      font-size:26px;
+      line-height:1;
+      letter-spacing:-.01em;
+      color:var(--color-fg);
+      text-decoration:none;
+      transition:transform .15s ease;
+    }
+    .biz-nav__brand:hover{ transform:translateY(-1px); }
+    .biz-nav__brand-a{ color:var(--color-brand); margin-right:.28em; }
+    .biz-nav__brand-dot{ color:var(--color-brand); }
+    .biz-nav__links{
+      display:flex;
+      align-items:center;
+      gap:4px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .biz-nav__links a{
+      font-weight:400;
+      font-size:16px;
+      line-height:1;
+      color:var(--color-fg-2);
+      text-decoration:none;
+      padding:10px 16px;
+      border-radius:100px;
+      white-space:nowrap;
+      transition:color .15s ease, background .15s ease;
+    }
+    .biz-nav__links a:hover{ color:var(--color-brand); background:var(--color-panel-2); }
+    .biz-nav__cta{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:14px;
+      line-height:1;
+      color:var(--color-fg);
+      padding:19px 34px;
+      cursor:pointer;
+      border-radius:80px;
+      background:var(--color-panel);
+      border:1px solid var(--color-brand-bright);
+      white-space:nowrap;
+      flex:0 0 auto;
+      margin-left:16px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      transition:background .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .biz-nav__cta{ color:var(--color-fg) !important; }
+    .biz-nav__cta:hover{
+      color:#fff !important;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      border-color:transparent;
+      transform:translateY(-1px);
+      box-shadow:0 12px 24px color-mix(in srgb, var(--color-brand) 18%, transparent);
+    }
+    .biz-nav__burger{
+      display:none;
+      width:44px; height:44px;
+      margin:-8px -8px -8px 0;
+      align-items:center; justify-content:center;
+      background:none; border:none; cursor:pointer; color:var(--color-fg);
+      border-radius:12px;
+    }
+    .biz-nav__burger svg{ width:24px; height:24px; }
+    .biz-nav__burger .biz-nav__x{ display:none; }
+    .biz-nav[data-open] .biz-nav__burger .biz-nav__bars{ display:none; }
+    .biz-nav[data-open] .biz-nav__burger .biz-nav__x{ display:block; }
+    .biz-nav__panel{
+      display:none;
+      border-top:1px solid var(--color-line);
+      background:rgba(255,255,255,.97);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      padding:12px 20px 20px;
+    }
+    .biz-nav[data-open] .biz-nav__panel{ display:block; animation:biz-nav-drop .3s ease both; }
+    .biz-nav__panel ul{ list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; }
+    .biz-nav__panel a{
+      display:flex; align-items:center; min-height:48px;
+      padding:0 12px; border-radius:12px;
+      font-weight:500; font-size:18px; color:var(--color-fg); text-decoration:none;
+      transition:background .15s ease, color .15s ease;
+    }
+    .biz-nav__panel a:hover{ background:var(--color-panel-2); color:var(--color-brand); }
+    .biz-nav__panel .biz-nav__cta{ width:100%; margin:4px 0 0; padding:16px; font-size:16px; justify-content:center; }
+    @keyframes biz-nav-drop{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:translateY(0); } }
+    @media (max-width:1000px){
+      .biz-nav__inner{ padding:14px 24px; }
+      .biz-nav__links--desktop{ display:none; }
+      .biz-nav__inner > .biz-nav__cta{ display:none; }
+      .biz-nav__burger{ display:inline-flex; }
+    }
+    @media (max-width:600px){
+      .biz-nav__inner{ padding:12px 16px; }
+      .biz-nav__brand{ font-size:22px; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .biz-nav, .biz-nav[data-open] .biz-nav__panel{ animation:none; }
+      .biz-nav__cta, .biz-nav__brand, .biz-nav__links a, .biz-nav__panel a{ transition:none; }
+    }
+  </style>
+
+  <div class="biz-nav__inner">
+    <a class="biz-nav__brand" href="index.html" aria-label="Tobias fit aktiv, Startseite">
+      <span class="biz-nav__brand-a">Tobias </span><span>fit aktiv</span><span class="biz-nav__brand-dot">.</span>
+    </a>
+
+    <nav class="biz-nav__links--desktop" aria-label="Primary">
+      <ul class="biz-nav__links">
+        <li><a href="index.html#leistungen">Leistungen</a></li>
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#ablauf">Ablauf</a></li>
+        <li><a href="index.html#selbsttest">Selbsttest</a></li>
+        <li><a href="index.html#erfolge">Erfolge</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <a href="index.html#kontakt" class="biz-nav__cta">Termin sichern</a>
+
+    <button type="button" class="biz-nav__burger" data-biz-nav-toggle
+            aria-expanded="false" aria-controls="biz-nav-panel" aria-label="Open menu">
+      <svg class="biz-nav__bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="biz-nav__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="biz-nav__panel" id="biz-nav-panel">
+    <ul>
+      <li><a href="index.html#leistungen">Leistungen</a></li>
+      <li><a href="index.html#ueber-mich">Über mich</a></li>
+      <li><a href="index.html#ablauf">Ablauf</a></li>
+      <li><a href="index.html#selbsttest">Selbsttest</a></li>
+      <li><a href="index.html#erfolge">Erfolge</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <a href="index.html#kontakt" class="biz-nav__cta">Termin sichern</a>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-biz-nav]');
+      if(!root) return;
+      var btn = root.querySelector('[data-biz-nav-toggle]');
+      var open = false;
+      function set(v){ open=v; root.toggleAttribute('data-open', v); btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v?'Close menu':'Open menu'); }
+      btn.addEventListener('click', function(){ set(!open); });
+      root.querySelector('.biz-nav__panel').addEventListener('click', function(e){ if(e.target.closest('a,button')) set(false); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && open) set(false); });
+    })();
+  </script>
+</header>
+
+<!-- legal content -->
+<main>
+  <section aria-label="Datenschutzerklärung" style="padding:80px 40px 100px;">
+    <style>
+      .legal{ max-width:760px; margin:0 auto; overflow-wrap:anywhere; }
+      .legal h1{
+        font-family:var(--font-display); font-weight:700;
+        font-size:clamp(30px,4vw,44px); line-height:1.12; letter-spacing:-.02em;
+        color:var(--color-fg); margin:0 0 12px;
+      }
+      .legal__kick{
+        display:inline-flex; align-items:center; gap:.6em; width:fit-content;
+        font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+        color:var(--color-brand); background:var(--color-panel-2);
+        border:1px solid var(--color-line); border-radius:100px; padding:8px 16px;
+        margin-bottom:20px;
+      }
+      .legal__kick i{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); }
+      .legal h2{
+        font-family:var(--font-display); font-weight:700;
+        font-size:22px; line-height:1.3; color:var(--color-fg);
+        margin:40px 0 12px;
+      }
+      .legal h3{
+        font-family:var(--font-display); font-weight:600;
+        font-size:17px; line-height:1.3; color:var(--color-fg);
+        margin:24px 0 8px;
+      }
+      .legal p{ color:var(--color-fg-2); font-size:16px; line-height:1.7; margin:0 0 8px; }
+      .legal ul{ color:var(--color-fg-2); font-size:16px; line-height:1.7; margin:0 0 12px; padding-left:22px; }
+      .legal li{ margin-bottom:4px; }
+      .legal a{ color:var(--color-brand); text-decoration:underline; text-underline-offset:2px; }
+      .legal a:hover{ color:var(--color-accent); }
+      .legal__block{ margin-bottom:4px; }
+      .legal__table{ width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:14.5px; }
+      .legal__table th, .legal__table td{ border:1px solid var(--color-line); padding:10px 12px; text-align:left; color:var(--color-fg-2); vertical-align:top; }
+      .legal__table th{ background:var(--color-panel-2); color:var(--color-fg); font-family:var(--font-display); font-weight:600; }
+      .legal__note{
+        background:var(--color-panel-2); border:1px solid var(--color-line); border-radius:12px;
+        padding:16px 18px; margin:16px 0 24px; font-size:14.5px; line-height:1.6; color:var(--color-fg-2);
+      }
+      .legal__note b{ color:var(--color-fg); }
+      .legal__footer-note{
+        margin-top:56px; padding-top:20px; border-top:1px solid var(--color-line);
+        color:var(--color-fg-3); font-size:13px; line-height:1.6;
+      }
+    </style>
+
+    <div class="legal">
+      <span class="legal__kick"><i></i>Rechtliches</span>
+      <h1>Datenschutzerklärung</h1>
+      <p>Diese Datenschutzerklärung informiert darüber, was mit deinen Daten passiert, wenn du meine Website, die Selbsttests (auch im Quizfunnel), die Selbsttest-Umfragen oder meine geschlossene Community-App nutzt. Stand: 11. November 2026</p>
+
+      <h2>1. Verantwortlicher</h2>
+      <div class="legal__block">
+        <p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+        <p>Tobias Batelt Ernährungscoach<br>
+        Telgter Straße 6, 48167 Münster, Deutschland<br>
+        Telefon: +49 151 50210709<br>
+        E-Mail: <a href="mailto:batelt@nutzedeinemoeglichkeiten.info">batelt@nutzedeinemoeglichkeiten.info</a></p>
+      </div>
+
+      <h2>2. Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Ich setze keine Werbe-Pixel und keine Social-Media-Plug-ins ein. Eine Besucherstatistik ist derzeit nicht eingerichtet; sie würde nur mit deiner ausdrücklichen Einwilligung über ein Banner laufen (Ziffer 12).</li>
+        <li>Die Selbsttests auf der Website und im Quizfunnel laufen in deinem Browser. Deine Antworten werden nicht an einen Server übertragen, solange du nicht freiwillig dein Ergebnis per E-Mail anforderst (Ziffer 8a).</li>
+        <li>Nur bei den Selbsttest-Umfragen (Google Forms) gebe ich deine E-Mail-Adresse und deine Antworten an mich weiter, damit du eine persönliche Auswertung bekommst. Das geschieht nur mit deiner ausdrücklichen Einwilligung.</li>
+        <li>In der geschlossenen Community-App legst du auf Wunsch ein Konto an. Dort speichert die Plattform deine Zugangsdaten und deine Beiträge (Ziffer 10).</li>
+        <li>Ob du Kontakt zu mir aufnimmst, entscheidest du: per Formular, E-Mail oder WhatsApp. Ich schreibe dich nicht von mir aus an.</li>
+        <li>Deine Rechte (Auskunft, Löschung, Widerruf u. a.) findest du unter Ziffer 15.</li>
+      </ul>
+
+      <h2>3. Geltungsbereich</h2>
+      <p>Diese Erklärung gilt für:</p>
+      <ul>
+        <li>die Website nutzedeinemoeglichkeiten.info mit dem Selbsttest „Wie im Gleichgewicht ist dein Alltag gerade wirklich?“,</li>
+        <li>den Selbsttest im Quizfunnel unter check.nutzedeinemoeglichkeiten.info,</li>
+        <li>die vier Selbsttest-Umfragen von tobi.fitaktiv (Sport &amp; Bewegung, Ernährung, Wasser-Routine, Essalltag &amp; Routine),</li>
+        <li>meine geschlossene Community-App „Tobi.Fit.Aktiv“ unter tobi-fit-aktiv.flenski.app (Kurse, Rezeptideen und Erfahrungsaustausch),</li>
+        <li>alle zugehörigen Seiten und Funktionen, die im Browser deines Handys oder Computers laufen.</li>
+      </ul>
+
+      <h2>4. Besuch der Website (Hosting und Server-Logfiles)</h2>
+      <p>Die Website und der Selbsttest unter check.nutzedeinemoeglichkeiten.info werden bei Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA („Netlify“) gehostet. Beim Aufruf verarbeitet Netlify technisch notwendige Zugriffsdaten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp, Betriebssystem und Referrer-URL.</p>
+      <p>Zweck: Bereitstellung, Sicherheit und Fehleranalyse. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren und funktionsfähigen Betrieb). Mit Netlify besteht ein Auftragsverarbeitungsvertrag. Für die Übermittlung in die USA beruft sich Netlify auf geeignete Garantien, insbesondere EU-Standardvertragsklauseln. Mehr dazu: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Datenschutzerklärung von Netlify</a>.</p>
+      <p>Die Domain nutzedeinemoeglichkeiten.info wird bei der united-domains AG verwaltet; dort wird auch das E-Mail-Postfach dieser Website betrieben.</p>
+
+      <h2>5. Schriftarten</h2>
+      <p>Die Schriftart „Poppins“ liegt auf demselben Server wie die Website (Hosting bei Netlify, siehe Ziffer 4). Beim Aufruf wird keine Verbindung zu Google Fonts oder anderen Schriftanbietern aufgebaut.</p>
+
+      <h2>6. Kontaktformular (Web3Forms)</h2>
+      <p>Im Bereich „Kontakt“ kannst du mir über ein Formular schreiben (Name, E-Mail-Adresse, Nachricht). Beim Absenden werden deine Angaben über den Dienst Web3Forms (web3forms.com) verarbeitet und als E-Mail an mich weitergeleitet. Dabei werden deine Angaben und technische Verbindungsdaten (u. a. IP-Adresse) an Server von Web3Forms übertragen, die auch außerhalb der EU/des EWR (u. a. USA) stehen können. Web3Forms dient nur als technischer Übermittler. Mehr dazu: <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Web3Forms</a>.</p>
+      <p>Ich nutze deine Angaben nur, um deine Anfrage zu beantworten und mit dir einen Termin abzustimmen. Die Angabe ist freiwillig; du kannst mir auch direkt per E-Mail oder WhatsApp schreiben. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf deine Anfrage) bzw. lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Sobald die Anfrage erledigt ist, lösche ich deine Angaben, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <p>Bitte schreibe im Formular keine sensiblen Gesundheitsdaten, die ich nicht ausdrücklich erfragt habe. Teilst du mir sie trotzdem mit, verarbeite ich sie nur, um dir zu antworten, auf Grundlage deiner Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du mit dem Absenden erteilst.</p>
+
+      <h2>6a. Terminbuchung (Google Kalender und Google Meet)</h2>
+      <p>Für das kostenlose Kennenlerngespräch kannst du über die Schaltfläche „Kostenloses Kennenlerngespräch buchen“ einen Termin in meinem Google Kalender buchen. Dabei verlässt du meine Website und gelangst auf eine Seite von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland bzw. Google LLC, USA). Es gelten die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzbestimmungen von Google</a>. Erst mit deinem Klick auf die Schaltfläche werden Daten an Google übertragen.</p>
+      <p>Bei der Buchung gibst du Vorname, Nachname, E-Mail-Adresse und Antworten auf einige Fragen zu deiner Situation und deinen Wünschen an. Du bekommst eine Bestätigung per E-Mail. Das Gespräch findet in der Regel per Google Meet (Videoanruf) statt, auf Wunsch auch per WhatsApp-Call oder Telefon. Ich nutze deine Angaben, um das Gespräch vorzubereiten und durchzuführen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf deine Anfrage).</p>
+      <p>Bitte schreibe in den Fragen keine Gesundheitsdaten, die für das Gespräch nicht nötig sind. Teilst du sie trotzdem mit, verarbeite ich sie nur, um mich auf das Gespräch vorzubereiten, auf Grundlage deiner Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du mit der Buchung erteilst. Ich lösche deine Angaben, sobald sie nicht mehr gebraucht werden, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+      <h2>7. Direktkontakt per E-Mail und WhatsApp</h2>
+      <p>Du kannst mir direkt per E-Mail oder über den WhatsApp-Link (wa.me) schreiben. Bei WhatsApp öffnet sich die App auf deinem Gerät, und die Kommunikation läuft über WhatsApp Ireland Limited bzw. Meta Platforms Ireland Limited; es gelten deren Datenschutzbestimmungen (<a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp-Datenschutzerklärung</a>). Gesendet wird erst, wenn du selbst auf „Senden“ tippst. Ich verarbeite deine Nachricht, um dir zu antworten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO; bei Gesundheitsangaben, die du selbst schickst, Art. 9 Abs. 2 lit. a DSGVO.</p>
+
+      <h2>8. Selbsttests auf der Website und im Quizfunnel</h2>
+      <p>Die Selbsttests auf der Website und im Quizfunnel laufen in deinem Browser. Deine Antworten und das errechnete Ergebnis werden nicht an einen Server übertragen, solange du nicht selbst die Ergebnis-E-Mail anforderst (Ziffer 8a). Wenn du die Seite verlässt oder neu lädst, sind die Angaben weg. Ich sehe deine Antworten nicht, es sei denn, du forderst die Ergebnis-E-Mail an oder nimmst danach selbst Kontakt mit mir auf.</p>
+
+      <h2>8a. Ergebnis per E-Mail (freiwillig)</h2>
+      <p>Nach dem Selbsttest kannst du dein Ergebnis per E-Mail anfordern. Dazu gibst du deine E-Mail-Adresse an (Pflicht für diesen Zweck), optional deine Telefonnummer, und stimmst per Häkchen zu. Verarbeitet werden: E-Mail-Adresse, ggf. Telefonnummer, dein Ergebnis (Muster und, im Quizfunnel, ein errechneter Alltags-Wert), der Zeitpunkt deiner Einwilligung und, falls vorhanden, die Herkunft deines Besuchs (zum Beispiel „instagram“).</p>
+      <p>Technisch nutze ich dafür Google Apps Script, Google Sheets und Gmail (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland bzw. Google LLC, USA). Die Daten werden in einer Tabelle in meinem Google-Konto gespeichert, und du bekommst eine automatische E-Mail mit deinem Ergebnis. Es gelten die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzbestimmungen von Google</a>.</p>
+      <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Dein Ergebnis kann Hinweise zu deinem Wohlbefinden enthalten; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen, eine formlose E-Mail genügt. Ich nutze deine Angaben nur für den Versand und, falls du eine Telefonnummer angegeben hast, für eine Kontaktaufnahme zu deinem Ergebnis, nicht für Newsletter oder Werbung, es sei denn, du stimmst dem gesondert und ausdrücklich zu. Ich lösche deine Angaben auf Wunsch sofort, sonst spätestens nach 12 Monaten.</p>
+
+      <h2>9. Selbsttest-Umfragen (Google Forms)</h2>
+      <p>Für die vier Selbsttest-Umfragen nutze ich Google Forms, Google Sheets und Gmail bzw. Google Apps Script. Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (bzw. Google LLC, USA). Dabei werden verarbeitet:</p>
+      <ul>
+        <li>deine E-Mail-Adresse,</li>
+        <li>deine Antworten (je nach Umfrage zu Bewegung, Ernährung, Trinken oder Essalltag).</li>
+      </ul>
+      <p>Zweck: Du bekommst nach dem Absenden automatisch eine persönliche Auswertung per E-Mail. Ich nutze die Daten nicht für Newsletter oder Werbung, es sei denn, du stimmst dem gesondert und ausdrücklich zu.</p>
+      <p>Deine Antworten können Gesundheitsdaten im Sinne von Art. 9 DSGVO sein. Ich verarbeite sie deshalb nur auf Grundlage deiner ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), die du vor dem Absenden per Häkchen erteilst. Die Teilnahme ist freiwillig. Ohne Einwilligung ist sie nicht möglich, und du hast keine Nachteile.</p>
+      <p>Widerruf: jederzeit mit Wirkung für die Zukunft, z. B. per E-Mail an <a href="mailto:batelt@nutzedeinemoeglichkeiten.info">batelt@nutzedeinemoeglichkeiten.info</a>. Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt. Für Übermittlungen in die USA stützt sich Google auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln. Mehr dazu: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Beim Aufruf der Google-Formulare kann Google eigene Cookies setzen; darauf habe ich keinen Einfluss.</p>
+
+      <h2>10. Community-App „Tobi.Fit.Aktiv“ (Flenski)</h2>
+      <p>Unter tobi-fit-aktiv.flenski.app betreibe ich einen geschlossenen Bereich, in dem ich Kurse, Rezeptideen und Erfahrungen teile. Der Bereich ist privat: Ich schalte dich auf deine Anfrage hin frei, per Nachricht (z. B. über Instagram) oder per E-Mail. Die technische Plattform stellt der Anbieter Flenski bereit; er verarbeitet dafür Daten in meinem Auftrag, und es gilt zusätzlich seine Datenschutzerklärung.</p>
+      <p>Wenn du dich anmeldest und den Bereich nutzt, werden verarbeitet: deine Zugangsdaten (Name bzw. Anzeigename, E-Mail-Adresse), deine Beiträge, Kommentare und sonstigen Inhalte sowie technische Nutzungsdaten (z. B. IP-Adresse und Zeitpunkt der Anmeldung). Zweck: Freischaltung, Bereitstellung der Kurse und Inhalte und die Betreuung der Mitglieder. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Bereichs auf deinen Wunsch), ergänzend lit. f DSGVO (sicherer Betrieb).</p>
+      <p>Deine Beiträge und Kommentare können für andere Mitglieder des Bereichs sichtbar sein. Bitte teile dort nur Angaben, die du auch den anderen zeigen möchtest. Schreibst du freiwillig etwas zu deiner Gesundheit, geschieht das auf Grundlage deiner Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du jederzeit widerrufen kannst. Schreibst du mir für die Freischaltung über Instagram, verarbeitet Meta die Nachricht nach den eigenen Bedingungen von Instagram.</p>
+
+      <h2>11. Externe Links</h2>
+      <p>Die Website enthält Links zu externen Angeboten: einen Hinweis mit QR-Code und Link zum Shop von Bioniq (shopbioniq.com), einen Link zur Hautanalyse HL/Skin.AI (hlskin.ai) sowie einen Hinweis mit QR-Code und Link zu meiner Herbalife-Seite (mypro2col.com), dazu Links zu meiner Website und zur Übersicht der Selbsttests. Bis du einen Link anklickst oder einen QR-Code scannst, werden keine Daten an den jeweiligen Anbieter übertragen. Danach gelten dessen Datenschutzbestimmungen. Die Hautanalyse ist ein Angebot von Herbalife bzw. dessen Dienstleister; was dort mit deinen Daten und Fotos passiert, regeln deren Datenschutzhinweise, die du dort vor der Nutzung bestätigst. Auf meiner Website werden dafür keine Daten verarbeitet. Ich bin unabhängiges Herbalife Nutrition Mitglied.</p>
+
+      <h2>12. Cookies und Speicherung auf deinem Gerät</h2>
+      <p>Ich setze keine Cookies zur Wiedererkennung oder Werbung ein. Derzeit ist keine Besucherstatistik eingerichtet. Wenn ich später eine Statistik einführe (zum Beispiel Plausible oder Google Analytics), geschieht das nur mit deiner ausdrücklichen Einwilligung über ein Banner (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Gemessen würden dann zum Beispiel Besuche, abgeschlossene Selbsttests und Klicks auf „Kennenlerngespräch buchen“. Ohne deine Zustimmung wird nichts geladen. Deine Entscheidung merkt sich der Browser im lokalen Speicher, und du kannst sie über „Statistik-Einstellung“ im Fußbereich jederzeit ändern. Diese Erklärung wird vor der Einführung ergänzt.</p>
+
+      <h2>13. Empfänger und Drittländer</h2>
+      <p>Empfänger bzw. Auftragsverarbeiter sind je nach Nutzung:</p>
+      <ul>
+        <li>Netlify, Inc. (Hosting, Ziffer 4),</li>
+        <li>Web3Forms (Kontaktformular, Ziffer 6),</li>
+        <li>Google (Schriftarten, Ziffer 5; Selbsttest-Umfragen, Ziffer 9),</li>
+        <li>Flenski als Anbieter der Plattform der Community-App (Ziffer 10),</li>
+        <li>Meta/WhatsApp/Instagram (nur wenn du selbst darüber schreibst, Ziffer 7 und 10),</li>
+        <li>united-domains AG (Domain und E-Mail-Postfach).</li>
+      </ul>
+      <p>Bei Netlify, Web3Forms, Google und WhatsApp können Daten in die USA gelangen. Die Anbieter berufen sich auf geeignete Garantien (EU-Standardvertragsklauseln bzw. EU-US Data Privacy Framework). Darüber hinaus gebe ich Daten nur weiter, wenn ich dazu gesetzlich verpflichtet bin.</p>
+
+      <h2>14. Speicherdauer</h2>
+      <ul>
+        <li>Server-Logfiles: nur so lange, wie es für den sicheren Betrieb nötig ist, nach den Vorgaben des Hosting-Anbieters.</li>
+        <li>Kontaktanfragen (Formular, E-Mail, WhatsApp): bis die Anfrage erledigt ist; kommt es zu einer Zusammenarbeit, gelten die gesetzlichen Aufbewahrungsfristen für Geschäftsunterlagen.</li>
+        <li>Selbsttest-Umfragen: bis du die Löschung verlangst, spätestens 12 Monate nach deiner Teilnahme.</li>
+        <li>Community-App: solange dein Zugang besteht; auf Wunsch lösche ich deinen Zugang und deine Daten, soweit keine gesetzlichen Pflichten entgegenstehen.</li>
+        <li>Selbsttests auf der Website und im Quizfunnel: keine Speicherung.</li>
+      </ul>
+
+      <h2>15. Deine Rechte</h2>
+      <p>Du hast das Recht auf:</p>
+      <ul>
+        <li>Auskunft (Art. 15 DSGVO),</li>
+        <li>Berichtigung (Art. 16 DSGVO),</li>
+        <li>Löschung (Art. 17 DSGVO),</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO),</li>
+        <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO),</li>
+        <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).</li>
+      </ul>
+      <p>Dafür genügt eine formlose E-Mail an <a href="mailto:batelt@nutzedeinemoeglichkeiten.info">batelt@nutzedeinemoeglichkeiten.info</a>.</p>
+      <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für mich zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener">www.ldi.nrw.de</a>.</p>
+
+      <h2>16. Datensicherheit</h2>
+      <p>Die Seiten werden verschlüsselt übertragen (TLS/HTTPS). Über das Kontaktformular und die Umfragen werden keine Zugangsdaten und keine Zahlungsinformationen abgefragt.</p>
+
+      <h2>17. Kein Ersatz für ärztlichen Rat</h2>
+      <p>Selbsttests, Ergebnisse und Hinweise dienen der Selbstreflexion und allgemeinen Information. Sie ersetzen keine medizinische Diagnose oder Behandlung.</p>
+
+      <h2>18. Änderungen</h2>
+      <p>Ich passe diese Datenschutzerklärung an, wenn sich die Verarbeitung oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+
+      <p class="legal__footer-note">Stand: 11. November 2026</p>
+    </div>
+  </section>
+</main>
+
+<!-- footer/footer-02 -->
+<footer class="biz-footer" aria-label="Site footer">
+  <style>
+    .biz-footer{
+      background:var(--color-fg);
+      color:var(--color-ink);
+      font-family:var(--font-sans);
+      position:relative;
+      overflow:hidden;
+    }
+    .biz-footer *{ box-sizing:border-box; }
+    .biz-footer__inner{
+      max-width:1280px; margin:0 auto;
+      padding:32px 40px;
+      display:flex; align-items:center; gap:24px;
+    }
+    .biz-footer__brand{
+      flex:0 0 auto;
+      font-family:var(--font-display); font-weight:700; font-style:italic;
+      font-size:20px; color:var(--color-ink);
+    }
+    .biz-footer__brand-a{ color:var(--color-brand-bright); }
+    .biz-footer__divider{
+      flex:0 0 auto; width:1px; height:24px;
+      background:rgba(255,255,255,.4);
+    }
+    .biz-footer__copy{
+      flex:1 1 auto; min-width:0;
+      display:inline-flex; align-items:center; gap:8px;
+      margin:0; font-size:16px; line-height:1.3;
+      color:var(--color-ink); white-space:nowrap;
+    }
+    .biz-footer__copy-icon{ flex:0 0 auto; width:18px; height:18px; display:block; }
+    .biz-footer__copy-text{ overflow:hidden; text-overflow:ellipsis; }
+    .biz-footer__legal{
+      flex:0 0 auto;
+      display:inline-flex; align-items:center; gap:24px;
+      margin:0; padding:0; list-style:none;
+    }
+    .biz-footer__legal a{
+      font-size:16px; line-height:1.3; color:var(--color-ink);
+      text-decoration:none; white-space:nowrap;
+      transition:color .15s ease;
+    }
+    .biz-footer__legal a:hover{ color:var(--color-brand-bright); }
+    .biz-footer__social{ flex:0 0 auto; display:inline-flex; align-items:center; gap:14px; }
+    .biz-footer__social-label{ font-size:18px; line-height:1.3; color:var(--color-ink); white-space:nowrap; }
+    .biz-footer__social-links{ display:inline-flex; align-items:center; gap:10px; }
+    .biz-footer__icon{
+      width:40px; height:40px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background:#FFFFFF; border-radius:8px; color:var(--color-brand);
+      transition:transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s ease, color .15s ease;
+    }
+    .biz-footer__icon svg{ width:22px; height:22px; display:block; }
+    .biz-footer__icon:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 22px color-mix(in srgb, var(--color-brand) 28%, transparent);
+      color:var(--color-brand-bright);
+    }
+    @media (max-width:1000px){
+      .biz-footer__inner{ padding:32px 24px; gap:24px; flex-wrap:wrap; justify-content:center; }
+      .biz-footer__divider{ display:none; }
+      .biz-footer__copy{ flex:0 0 auto; justify-content:center; white-space:normal; text-align:center; }
+    }
+    @media (max-width:600px){
+      .biz-footer__inner{ padding:32px 20px; flex-direction:column; gap:20px; text-align:center; }
+      .biz-footer__brand{ font-size:24px; }
+      .biz-footer__copy{ order:3; white-space:normal; max-width:280px; align-items:flex-start; }
+      .biz-footer__copy-icon{ margin-top:2px; }
+      .biz-footer__copy-text{ white-space:normal; text-align:left; }
+      .biz-footer__legal{ order:2; gap:20px; }
+      .biz-footer__social{ order:4; flex-direction:column; gap:12px; }
+    }
+  </style>
+
+  <div class="biz-footer__inner">
+    <p class="biz-footer__brand">
+      <span class="biz-footer__brand-a">Tobias </span><span class="biz-footer__brand-b">fit aktiv</span><span class="biz-footer__brand-dot">.</span>
+    </p>
+
+    <span class="biz-footer__divider" aria-hidden="true"></span>
+
+    <p class="biz-footer__copy">
+      <svg class="biz-footer__copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M14.9 9.2a3.2 3.2 0 1 0 0 5.6" stroke-linecap="round"/>
+      </svg>
+      <span class="biz-footer__copy-text">© 2026 Tobias Batelt, Münster. Alle Rechte vorbehalten</span>
+    </p>
+
+    <ul class="biz-footer__legal">
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+    </ul>
+
+    <div class="biz-footer__social">
+      <span class="biz-footer__social-label">Kontakt</span>
+      <div class="biz-footer__social-links">
+        <a class="biz-footer__icon" href="index.html#kontakt" aria-label="Nachricht über das Kontaktformular schreiben">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+        <a class="biz-footer__icon" href="https://wa.me/4915150210709" target="_blank" rel="noopener" aria-label="Auf WhatsApp schreiben">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.5 7.8 9.3 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
